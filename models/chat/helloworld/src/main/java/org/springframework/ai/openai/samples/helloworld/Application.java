@@ -14,6 +14,9 @@ public class Application {
         SpringApplication.run(Application.class, args);
     }
 
+    // 1. 通过引入spring-ai-starter-model-openai中OpenAiChatAutoConfiguration自动装配（配置OPENAI_API_KEY）
+    // 2. 在Spring Boot应用完全启动后执行，所有Bean都已初始化完成，执行CommandLineRunner的run方法
+    // 3. 执行完命令行任务后，关闭Spring Boot应用
     @Bean
     CommandLineRunner cli(ChatClient.Builder builder, ConfigurableApplicationContext context) {
         return args -> {
